@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人项目作品集</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+        background: #0f172a;
+        color: #e2e8f0;
+    }
+
+    header {
+        padding: 40px;
+        text-align: center;
+        background: linear-gradient(135deg, #1e293b, #020617);
+    }
+
+    header h1 {
+        font-size: 36px;
+        color: #38bdf8;
+    }
+
+    header p {
+        margin-top: 10px;
+        color: #94a3b8;
+    }
+
+    .container {
+        padding: 40px 10%;
+    }
+
+    .section-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+        border-left: 4px solid #38bdf8;
+        padding-left: 10px;
+    }
+
+    .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: #1e293b;
+        border-radius: 12px;
+        padding: 20px;
+        transition: 0.3s;
+        border: 1px solid #334155;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        border-color: #38bdf8;
+    }
+
+    .card h3 {
+        color: #38bdf8;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        font-size: 14px;
+        color: #94a3b8;
+    }
+
+    .tag {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 4px 10px;
+        background: #0ea5e9;
+        border-radius: 6px;
+        font-size: 12px;
+        margin-right: 5px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: #64748b;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>你的名字</h1>
+    <p>科技项目作品集 | Solutions / Engineering / Tech</p>
+</header>
+
+<div class="container">
+
+    <div class="section-title">项目案例</div>
+
+    <div class="projects">
+
+        <div class="card">
+            <h3>智慧城市监控系统</h3>
+            <p>参与城市级视频监控系统建设，包括前端摄像机部署、平台对接及数据分析。</p>
+            <span class="tag">视频监控</span>
+            <span class="tag">AI分析</span>
+        </div>
+
+        <div class="card">
+            <h3>充电桩管理平台</h3>
+            <p>设计并落地新能源汽车充电桩后台管理系统，支持远程监控与数据统计。</p>
+            <span class="tag">新能源</span>
+            <span class="tag">IoT</span>
+        </div>
+
+        <div class="card">
+            <h3>企业云存储方案</h3>
+            <p>为运营商提供分布式云存储架构设计，提升数据可靠性与访问效率。</p>
+            <span class="tag">云计算</span>
+            <span class="tag">存储</span>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 你的名字 | 联系方式：your@email.com
+</footer>
+
+</body>
+</html>
