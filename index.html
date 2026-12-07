@@ -25,7 +25,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-family: "Noto Sans", "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -42,7 +42,14 @@ a { color: inherit; }
   backdrop-filter: blur(8px);
 }
 .top-inner { max-width: var(--max); margin: 0 auto; padding: 10px 20px 0; }
-.brand { display: flex; align-items: baseline; gap: 10px; min-height: 36px; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 10px; min-height: 36px; min-width: 0; }
+.lang { display: flex; flex-shrink: 0; gap: 4px; }
+.lang button {
+  appearance: none; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #d7dee8;
+  border-radius: 999px; padding: 6px 10px; min-height: 36px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: #fff; color: var(--navy); border-color: #fff; }
 .brand strong { letter-spacing: .14em; font-size: 14px; font-weight: 700; }
 .brand span { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: inline-block; transform: translateY(1px); }
 .brand em { font-style: normal; color: #c5ceda; font-size: 14px; }
@@ -101,6 +108,10 @@ summary {
 summary::-webkit-details-marker { display: none; }
 summary:after { content: "展开"; color: var(--muted); font-weight: 500; font-size: 12px; }
 details[open] summary:after { content: "收起"; }
+html[lang="en"] summary:after { content: "More"; }
+html[lang="en"] details[open] summary:after { content: "Hide"; }
+html[lang="vi"] summary:after { content: "Xem"; }
+html[lang="vi"] details[open] summary:after { content: "Thu gọn"; }
 .more { padding: 0 16px 16px; }
 .more h3 { margin: 12px 0 6px; font-size: 14px; }
 .more ul, .more p { margin: 0 0 8px; padding-left: 1.1em; font-size: 14.5px; }
@@ -135,6 +146,9 @@ footer {
   .gallery img, .shots img { height: 210px; }
   .wide img { max-height: none; aspect-ratio: 16 / 10; }
   main { padding-left: 14px; padding-right: 14px; }
+  .top-inner { padding-left: 12px; padding-right: 12px; }
+  .brand em { font-size: 13px; }
+  .lang button { padding: 6px 8px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -146,7 +160,14 @@ footer {
 <a class="skip" href="#main">跳到项目</a>
 <header class="top">
   <div class="top-inner">
-    <div class="brand"><span></span><strong>DAHUA</strong><em>大华科技越南</em></div>
+    <div class="brand-row">
+      <div class="brand"><span></span><strong>DAHUA</strong><em>大华科技越南</em></div>
+      <div class="lang" role="group" aria-label="语言">
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+      </div>
+    </div>
     <nav class="nav" aria-label="章节">
       <a href="#building">智慧楼宇</a>
       <a href="#parking">智慧停车</a>
@@ -679,5 +700,6 @@ footer {
 
 </main>
 <footer>大华科技越南 · 成功案例</footer>
+<script src="assets/i18n.js"></script>
 </body>
 </html>
