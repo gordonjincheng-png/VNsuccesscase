@@ -1,138 +1,694 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hans">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>个人项目作品集</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大华科技越南成功案例</title>
+<meta name="description" content="大华科技越南在智慧楼宇、智慧停车、工业园区、显示与控制、智能交通和智能信号领域的落地项目，以及河内、胡志明市展厅与河内、岘港、胡志明市服务中心。">
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Segoe UI", Arial, sans-serif;
-    }
 
-    body {
-        background: #0f172a;
-        color: #e2e8f0;
-    }
+:root {
+  --bg: #f3f1ec;
+  --paper: #fffcf8;
+  --ink: #1a2330;
+  --muted: #5c6775;
+  --navy: #0e1a2b;
+  --navy-2: #17304f;
+  --red: #c4161c;
+  --line: #e4dfd6;
+  --chip: #f4f0e8;
+  --max: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.skip {
+  position: absolute; left: 12px; top: -40px; background: #fff; padding: 8px 12px; z-index: 50;
+}
+.skip:focus { top: 8px; }
+.top {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(14, 26, 43, .96);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+.top-inner { max-width: var(--max); margin: 0 auto; padding: 10px 20px 0; }
+.brand { display: flex; align-items: baseline; gap: 10px; min-height: 36px; }
+.brand strong { letter-spacing: .14em; font-size: 14px; font-weight: 700; }
+.brand span { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: inline-block; transform: translateY(1px); }
+.brand em { font-style: normal; color: #c5ceda; font-size: 14px; }
+.nav {
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 0 12px;
+}
+.nav a {
+  color: #d7dee8; text-decoration: none;
+  font-size: 14px; padding: 8px 12px; border-radius: 999px; min-height: 40px;
+}
+.nav a:hover, .nav a:focus-visible { color: #fff; background: rgba(255,255,255,.1); }
+.hero { background: var(--navy); color: #fff; }
+.hero-inner { max-width: var(--max); margin: 0 auto; padding: 48px 20px 36px; }
+.kicker { margin: 0 0 12px; color: #f0c14d; font-size: 13px; letter-spacing: .08em; }
+h1 { margin: 0; font-size: clamp(36px, 6vw, 60px); line-height: 1.15; font-weight: 700; }
+.lede { max-width: 40em; color: #d5ddea; margin: 14px 0 0; }
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 28px;
+}
+.stats a {
+  text-decoration: none; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px 14px 12px;
+}
+.stats a:hover { border-color: rgba(255,255,255,.35); }
+.stats strong { display: block; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stats b { display: block; margin-top: 4px; font-weight: 600; font-size: 14px; }
+.stats em { display: block; margin-top: 2px; font-style: normal; color: #b7c3d2; font-size: 12.5px; line-height: 1.35; }
+main { max-width: var(--max); margin: 0 auto; padding: 8px 20px 64px; }
+section { scroll-margin-top: 128px; padding-top: 28px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 8px 0 16px; }
+.sec-head p { margin: 0; color: var(--red); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.sec-head h2 { margin: 0; font-size: 28px; line-height: 1.25; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+}
+.card-photo { position: relative; aspect-ratio: 3 / 2; background: #ddd6cc; }
+.card-photo img, .wide img, .gallery img, .shots img { width: 100%; height: 100%; object-fit: cover; }
+.badge {
+  position: absolute; left: 10px; bottom: 10px; background: rgba(14,26,43,.82); color: #fff;
+  font-size: 12px; padding: 4px 8px; border-radius: 999px;
+}
+.card-body { padding: 14px 16px 6px; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.35; }
+.origin { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.scale { margin: 8px 0 0; color: var(--red); font-weight: 700; font-size: 14px; }
+.card-body p:last-child, .card-body > p { margin: 8px 0 0; color: #2b3542; font-size: 14.5px; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 12px; margin: 0; }
+.tags li { background: var(--chip); color: #3d4b5c; border-radius: 999px; padding: 3px 8px; font-size: 12px; }
+details { border-top: 1px solid var(--line); }
+summary {
+  cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; font-weight: 600; font-size: 14px; list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary:after { content: "展开"; color: var(--muted); font-weight: 500; font-size: 12px; }
+details[open] summary:after { content: "收起"; }
+.more { padding: 0 16px 16px; }
+.more h3 { margin: 12px 0 6px; font-size: 14px; }
+.more ul, .more p { margin: 0 0 8px; padding-left: 1.1em; font-size: 14.5px; }
+.more p { padding-left: 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.shots img { height: 140px; border-radius: 8px; }
+.wide { margin: 0 0 16px; }
+.wide img { width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 16px; aspect-ratio: 2 / 1; }
+.wide figcaption, .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.panel {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+  margin-bottom: 16px;
+}
+.panel h3 { margin: 0 0 6px; font-size: 20px; }
+.places { margin: 8px 0 12px; padding-left: 1.1em; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gallery img { height: 240px; border-radius: 12px; }
+footer {
+  border-top: 1px solid var(--line); color: var(--muted); text-align: center;
+  padding: 22px 16px 32px; font-size: 13px;
+}
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (max-width: 980px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 680px) {
+  .grid, .gallery, .shots { grid-template-columns: 1fr; }
+  .hero-inner { padding-top: 32px; }
+  .sec-head { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .sec-head h2 { font-size: 24px; }
+  .gallery img, .shots img { height: 210px; }
+  .wide img { max-height: none; aspect-ratio: 16 / 10; }
+  main { padding-left: 14px; padding-right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 
-    header {
-        padding: 40px;
-        text-align: center;
-        background: linear-gradient(135deg, #1e293b, #020617);
-    }
-
-    header h1 {
-        font-size: 36px;
-        color: #38bdf8;
-    }
-
-    header p {
-        margin-top: 10px;
-        color: #94a3b8;
-    }
-
-    .container {
-        padding: 40px 10%;
-    }
-
-    .section-title {
-        font-size: 24px;
-        margin-bottom: 20px;
-        border-left: 4px solid #38bdf8;
-        padding-left: 10px;
-    }
-
-    .projects {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 20px;
-    }
-
-    .card {
-        background: #1e293b;
-        border-radius: 12px;
-        padding: 20px;
-        transition: 0.3s;
-        border: 1px solid #334155;
-    }
-
-    .card:hover {
-        transform: translateY(-5px);
-        border-color: #38bdf8;
-    }
-
-    .card h3 {
-        color: #38bdf8;
-        margin-bottom: 10px;
-    }
-
-    .card p {
-        font-size: 14px;
-        color: #94a3b8;
-    }
-
-    .tag {
-        display: inline-block;
-        margin-top: 10px;
-        padding: 4px 10px;
-        background: #0ea5e9;
-        border-radius: 6px;
-        font-size: 12px;
-        margin-right: 5px;
-    }
-
-    footer {
-        text-align: center;
-        padding: 20px;
-        color: #64748b;
-    }
 </style>
 </head>
-
 <body>
-
-<header>
-    <h1>你的名字</h1>
-    <p>科技项目作品集 | Solutions / Engineering / Tech</p>
+<a class="skip" href="#main">跳到项目</a>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span></span><strong>DAHUA</strong><em>大华科技越南</em></div>
+    <nav class="nav" aria-label="章节">
+      <a href="#building">智慧楼宇</a>
+      <a href="#parking">智慧停车</a>
+      <a href="#industrial">工业园区</a>
+      <a href="#display">显示与控制</a>
+      <a href="#traffic">智能交通</a>
+      <a href="#signal">智能信号</a>
+      <a href="#network">展厅与服务</a>
+    </nav>
+  </div>
 </header>
-
-<div class="container">
-
-    <div class="section-title">项目案例</div>
-
-    <div class="projects">
-
-        <div class="card">
-            <h3>智慧城市监控系统</h3>
-            <p>参与城市级视频监控系统建设，包括前端摄像机部署、平台对接及数据分析。</p>
-            <span class="tag">视频监控</span>
-            <span class="tag">AI分析</span>
-        </div>
-
-        <div class="card">
-            <h3>充电桩管理平台</h3>
-            <p>设计并落地新能源汽车充电桩后台管理系统，支持远程监控与数据统计。</p>
-            <span class="tag">新能源</span>
-            <span class="tag">IoT</span>
-        </div>
-
-        <div class="card">
-            <h3>企业云存储方案</h3>
-            <p>为运营商提供分布式云存储架构设计，提升数据可靠性与访问效率。</p>
-            <span class="tag">云计算</span>
-            <span class="tag">存储</span>
-        </div>
-
+<section class="hero">
+  <div class="hero-inner">
+    <p class="kicker">DAHUA TECHNOLOGY VIETNAM</p>
+    <h1>成功案例</h1>
+    <p class="lede">智慧城市、交通、楼宇与工业。以下项目来自大华科技越南的案例资料，涵盖住宅与商业楼宇、停车场、工厂园区、显示控制、城市交通和信号控制，以及本地展厅与服务中心。</p>
+    <div class="stats">
+      <a href="#ss-city"><strong>3,748+</strong><b>套住宅</b><em>SS City Saigon · 9&nbsp;栋</em></a>
+      <a href="#hh-commerce"><strong>2,500</strong><b>套住宅</b><em>HH Commerce · 3&nbsp;栋</em></a>
+      <a href="#lotte"><strong>500+</strong><b>车位摄像机</b><em>Lotte West Lake</em></a>
+      <a href="#waterpoint-wall"><strong>27</strong><b>块 49&nbsp;寸屏</b><em>Waterpoint 中控室</em></a>
     </div>
+  </div>
+</section>
+<main id="main">
+  
+<section id="building">
+  <div class="sec-head"><div><p>Smart Building</p><h2>智慧楼宇</h2></div></div>
+  
+  <div class="grid">
+<article class="card" id="ss-garden">
+  <div class="card-photo"><img src="assets/img/ss-garden.webp" alt="SS Garden 住宅外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>SS Garden</h3>
+    
+    <p class="scale">3 栋 · 1,300+ 套</p>
+    <p>集中管理集成系统，覆盖监控、可视对讲、综合布线、传输、存储、管理平台、视频墙与停车。</p>
+    <ul class="tags"><li>监控</li><li>可视对讲</li><li>综合布线</li><li>传输</li><li>存储</li><li>管理平台</li><li>视频墙</li><li>停车</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="ss-city">
+  <div class="card-photo"><img src="assets/img/ss-city.webp" alt="SS City Saigon 住宅外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>SS City Saigon</h3>
+    
+    <p class="scale">9 栋 · 3,748+ 套</p>
+    <p>集中管理集成系统，覆盖监控、可视对讲、综合布线、传输、存储、管理平台、视频墙与停车。</p>
+    <ul class="tags"><li>监控</li><li>可视对讲</li><li>综合布线</li><li>传输</li><li>存储</li><li>管理平台</li><li>视频墙</li><li>停车</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="ss-center">
+  <div class="card-photo"><img src="assets/img/ss-center.webp" alt="SS Center 夜间外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>SS Center</h3>
+    
+    <p class="scale">3 栋 · 1,300 套</p>
+    <p>集中管理集成系统，并包含 LED 屏。系统覆盖监控、可视对讲、综合布线、传输、存储、管理平台、视频墙与停车。</p>
+    <ul class="tags"><li>监控</li><li>可视对讲</li><li>综合布线</li><li>传输</li><li>存储</li><li>管理平台</li><li>视频墙</li><li>停车</li><li>LED 屏</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="brg-hilton">
+  <div class="card-photo"><img src="assets/img/brg-hilton.webp" alt="BRG Hilton 外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>BRG Hilton</h3>
+    
+    <p class="scale">2 栋 · 202 间客房</p>
+    <p>含商场与酒店。集中管理集成系统，覆盖监控、可视对讲、传输、存储与管理平台。</p>
+    <ul class="tags"><li>监控</li><li>可视对讲</li><li>传输</li><li>存储</li><li>管理平台</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="brg-diamond">
+  <div class="card-photo"><img src="assets/img/brg-diamond.webp" alt="BRG Diamond Residence 外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>BRG Diamond Residence</h3>
+    
+    <p class="scale">2 栋 · 297 套</p>
+    <p>全集成集中管理系统，覆盖监控、可视对讲、存储、电梯控制、管理平台与监控显示器。</p>
+    <ul class="tags"><li>监控</li><li>可视对讲</li><li>存储</li><li>电梯控制</li><li>管理平台</li><li>监控显示器</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="brg-berriver">
+  <div class="card-photo"><img src="assets/img/brg-berriver.webp" alt="BRG Berriver 外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>BRG Berriver</h3>
+    
+    <p class="scale">2 栋 · 500 套</p>
+    <p>项目采用大华可视对讲系统。</p>
+    <ul class="tags"><li>视频门口机</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="waterpoint">
+  <div class="card-photo"><img src="assets/img/waterpoint.webp" alt="Waterpoint 联排住宅区" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Waterpoint</h3>
+    
+    <p class="scale">联排住宅与别墅</p>
+    <p>大型住宅区。集中管理集成系统，覆盖监控、交通管理、视频墙、人脸识别、门禁、传输、存储与中央管理。中控室视频墙见显示与控制中的同名项目。</p>
+    <ul class="tags"><li>监控</li><li>交通管理</li><li>视频墙</li><li>人脸识别</li><li>门禁</li><li>传输</li><li>存储</li><li>中央管理</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="ht-pearl">
+  <div class="card-photo"><img src="assets/img/ht-pearl.webp" alt="HT Pearl 住宅外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>HT Pearl</h3>
+    
+    <p class="scale">2 栋 · 每栋 36 层 · 1,000+ 套公寓</p>
+    <p>集中管理集成系统，覆盖监控、可视对讲、综合布线、传输、存储、管理平台、监控显示器、门禁与电梯控制。</p>
+    <ul class="tags"><li>监控</li><li>可视对讲</li><li>综合布线</li><li>传输</li><li>存储</li><li>管理平台</li><li>监控显示器</li><li>门禁</li><li>电梯控制</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="mizuki">
+  <div class="card-photo"><img src="assets/img/mizuki.webp" alt="MIZUKI PARK 沿河住宅外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>MIZUKI PARK</h3>
+    
+    <p class="scale">2 栋 · 500 套</p>
+    <p>集中管理集成系统，覆盖可视门口机、监控、显示、消防报警与 DSS 及 VDP 联动、停车、存储、传输、门禁与电梯控制。</p>
+    <ul class="tags"><li>可视门口机</li><li>监控</li><li>显示</li><li>消防报警联动</li><li>停车</li><li>存储</li><li>传输</li><li>门禁</li><li>电梯控制</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="hh-commerce">
+  <div class="card-photo"><img src="assets/img/hh-commerce.webp" alt="HH Commerce 住宅外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>HH Commerce</h3>
+    
+    <p class="scale">3 栋 · 2,500 套</p>
+    <p>集中管理集成系统，覆盖监控、可视对讲、门禁、电梯控制、存储、中央管理、摆闸、DSS 授权与显示。</p>
+    <ul class="tags"><li>监控</li><li>可视对讲</li><li>门禁</li><li>电梯控制</li><li>存储</li><li>中央管理</li><li>摆闸</li><li>DSS 授权</li><li>显示</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="imperia">
+  <div class="card-photo"><img src="assets/img/imperia.webp" alt="Imperia Smart City 外观" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Imperia Smart City</h3>
+    
+    <p class="scale">2 栋 · 1,134 套</p>
+    <p>安防监控与门禁，覆盖监控、电梯控制、门禁、传输、显示与存储。</p>
+    <ul class="tags"><li>监控</li><li>电梯控制</li><li>门禁</li><li>传输</li><li>显示</li><li>存储</li></ul>
+  </div>
+  
+</article></div>
+</section>
+<section id="parking">
+  <div class="sec-head"><div><p>Smart Parking</p><h2>智慧停车</h2></div></div>
+  
+  <div class="grid">
+<article class="card" id="vinfast-park">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/vinfast-park-1.webp" alt="Vinfast Technopark 地下车库与车辆" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Vinfast Technopark</h3>
+    <p class="origin">停车场</p>
+    
+    <p>采用 AI 摄像机与车牌识别，实现免卡自动通行和安防监控，并满足对人、车的双重核验需求。</p>
+    <ul class="tags"><li>ANPR 摄像机</li><li>道闸</li><li>存储设备</li><li>车位摄像机</li><li>寻车设备</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/vinfast-park-2.webp" alt="Vinfast Technopark 停车场终端设备" width="640" height="420"></div><h3>方案要点</h3><ul><li>采用 AI 摄像机与车牌识别，实现免卡自动通行和安防监控，并满足客户对人、车的双重核验需求。</li><li>系统显示空余车位数，车辆行驶时由 LED 引导系统导航。</li><li>通过车位检测摄像机系统、室内地图，以及手机寻车应用进行导航。</li><li>通过应用查找具体车位和路线，出口即可完成支付。</li></ul></div></details>
+</article>
+<article class="card" id="lotte">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/lotte-1.webp" alt="Lotte West Lake 停车场出入口" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Lotte West Lake</h3>
+    <p class="origin">停车场</p>
+    <p class="scale">500+ 车位摄像机 · 300+ VDP</p>
+    <p>大华提供硬件后协助完成系统对接与部署。车牌识别记录车辆，实现快速进出。</p>
+    <ul class="tags"><li>ANPR 摄像机</li><li>道闸</li><li>存储设备</li><li>500+ 车位摄像机</li><li>300+ VDP</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/lotte-2.webp" alt="Lotte West Lake 场内引导屏" width="640" height="420"><img src="assets/img/lotte-3.webp" alt="Lotte West Lake 缴费终端" width="640" height="420"></div><h3>方案价值</h3><ul><li>大华提供硬件后，协助客户完成系统对接与方案部署。</li><li>通过车牌识别等技术自动记录车辆信息，实现快速进出，减少等待时间。</li><li>自动化管理减少人力需求，降低人力成本。</li><li>智能监控实时查看停车场情况，防范盗窃、破坏等不安全行为。</li><li>无人化运营减少人员接触，降低疫情等公共卫生事件的风险。</li></ul></div></details>
+</article>
+<article class="card" id="zeit">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/zeit-1.webp" alt="Zeit Tower 停车场终端" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Zeit Tower</h3>
+    <p class="origin">停车场</p>
+    
+    <p>车牌识别自动记录车辆，快速进出；场内使用车位鱼眼摄像机与寻车设备。</p>
+    <ul class="tags"><li>ANPR 摄像机</li><li>道闸</li><li>存储设备</li><li>车位鱼眼摄像机</li><li>寻车设备</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/zeit-2.webp" alt="Zeit Tower 地下车库" width="640" height="420"><img src="assets/img/zeit-3.webp" alt="Zeit Tower 车位引导指示" width="640" height="420"></div><h3>方案价值</h3><ul><li>通过车牌识别等技术自动记录车辆信息，实现快速进出，减少等待时间。</li><li>自动化管理减少人力需求，降低人力成本。</li><li>智能监控实时查看停车场情况，防范盗窃、破坏等不安全行为。</li><li>无人化运营减少人员接触，降低疫情等公共卫生事件的风险。</li></ul></div></details>
+</article></div>
+</section>
+<section id="industrial">
+  <div class="sec-head"><div><p>Industrial Park</p><h2>工业园区</h2></div></div>
+  
+  <div class="grid">
+<article class="card" id="goertek">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/goertek-1.webp" alt="Goertek Technopark 摩托车通道" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Goertek Technopark</h3>
+    
+    
+    <p>摩托车出入口采用车牌识别与道闸，以双重核验降低冒用风险，并配置管理软件与视频墙。</p>
+    <ul class="tags"><li>ANPR 摄像机</li><li>道闸</li><li>存储设备</li><li>大华管理软件</li><li>视频墙</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/goertek-2.webp" alt="Goertek Technopark 车辆出入口" width="640" height="420"></div><h3>方案价值</h3><ul><li>提升安全性：双重核验降低风险，为摩托车车主提供双重保障。</li><li>防止他人盗用和冒充，识别就绪度与唯一性较高，避免车主财产损失。</li><li>提升便利性：快速识别，减少等待，无需额外携带物品。</li><li>提升管理效率：自动化管理，降低人力成本。</li><li>数据记录与分析可为园区或停车场的管理决策提供支持。</li></ul></div></details>
+</article>
+<article class="card" id="vinfast-hp">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/vinfast-hp-1.webp" alt="Vinfast HaiPhung 园区出入口" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Vinfast HaiPhung</h3>
+    
+    
+    <p>车牌识别、道闸、存储与人脸识别闸机配合，实现从被动安防到主动安防。</p>
+    <ul class="tags"><li>ANPR 摄像机</li><li>道闸</li><li>存储设备</li><li>人脸识别闸机</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/vinfast-hp-2.webp" alt="Vinfast HaiPhung 人脸识别闸机" width="640" height="420"><img src="assets/img/vinfast-hp-3.webp" alt="Vinfast HaiPhung 道路摄像机" width="640" height="420"></div><h3>方案价值</h3><ul><li>高度集成融合，运用物联网、大数据等技术，实现人、车、物数据的在线融合与计算，为园区数字化管理提供数据来源。</li><li>高效管理与监测，实现从被动安防到主动安防的转变，提升安防预警能力，节省核验时间，提高管理效率。</li><li>推动园区数字化转型。通过数字化、智能化手段，帮助园区优化资源配置、提高使用效率，降低运营成本，提升企业竞争力。</li></ul></div></details>
+</article>
+<article class="card" id="jinko">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/jinko-1.webp" alt="Jinko Solar Quangninh 厂区" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Jinko Solar Quangninh</h3>
+    
+    
+    <p>私有云集中存储大规模视频；人脸门禁与储物柜联动；ICC 平台做人车双重核验。</p>
+    <ul class="tags"><li>ANPR 摄像机</li><li>人脸识别门禁柜</li><li>存储设备</li><li>大华管理软件</li><li>视频墙</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/jinko-2.webp" alt="Jinko Solar Quangninh 储物柜" width="640" height="420"><img src="assets/img/jinko-3.webp" alt="Jinko Solar Quangninh 管理界面" width="640" height="420"></div><h3>方案价值</h3><ul><li>大华私有云满足大规模视频的存储需要。通过稳定、开放、兼容的云存储资源池，实现数据集中存储、统一管理和按需分配，以保障数据安全。</li><li>大华行业平台支持智能柜方案，将人脸门禁设备与储物柜联动，员工刷脸即可开柜，便于单位管理和员工使用。</li><li>部署 ICC 平台，定制车牌识别与人脸门禁的双重核验，统一管理人员和车辆，提高安防等级，降低盗窃率。</li></ul></div></details>
+</article>
+<article class="card" id="luxshare">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/luxshare-1.webp" alt="Luxshare Nghe An 人脸识别闸机" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Luxshare Nghe An</h3>
+    
+    
+    <p>周界摄像机、车牌识别、人脸识别闸机，以及带大华 VMS ICC 的存储设备和视频墙。</p>
+    <ul class="tags"><li>周界摄像机</li><li>ANPR 摄像机</li><li>人脸识别闸机</li><li>大华 VMS ICC 存储</li><li>视频墙</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/luxshare-2.webp" alt="Luxshare Nghe An 视频管理界面" width="640" height="420"></div><h3>方案价值</h3><ul><li>高度集成融合，运用物联网、大数据等技术，实现人、车、物数据的在线融合与计算，为园区数字化管理提供数据来源。</li><li>定制方案：大华提供前端智能分析与后端智能分析方案，适用于不同规模和需求的场景，满足不同企业的通行管理需要。</li><li>推动园区数字化转型。通过数字化、智能化手段，帮助园区优化资源配置、提高使用效率，降低运营成本，提升企业竞争力。</li></ul></div></details>
+</article>
+<article class="card" id="foxconn">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/foxconn-1.webp" alt="Foxconn Bacgiang 视频墙" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Foxconn Bacgiang</h3>
+    
+    <p class="scale">3×8 · 46 寸视频墙</p>
+    <p>周界、防爆与热成像摄像机，配合大华 VMS 存储；出入口针对摩托车失窃和高峰拥堵，采用车牌识别与道闸。</p>
+    <ul class="tags"><li>周界摄像机</li><li>防爆摄像机</li><li>热成像摄像机</li><li>大华 VMS 存储</li><li>3×8 46 寸视频墙</li><li>ANPR 摄像机</li><li>道闸</li><li>大华管理软件</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/foxconn-2.webp" alt="Foxconn Bacgiang 指挥中心大屏" width="640" height="420"><img src="assets/img/foxconn-3.webp" alt="Foxconn Bacgiang 出入口闸机" width="640" height="420"></div><h3>客户痛点</h3><ul><li>发生过摩托车失窃，造成生命和财产损失。</li><li>高峰时段摩托车数量多，保安登记耗时长，容易造成拥堵。</li></ul><h3>出入口方案</h3><ul><li>ANPR 摄像机、道闸、存储设备、大华管理软件、视频墙。</li><li>提升安全性：双重核验降低风险，为摩托车车主提供双重保障。</li><li>防止他人盗用和冒充，识别就绪度与唯一性较高，避免车主财产损失。</li><li>提升便利性：快速识别，减少等待，无需额外携带物品。</li><li>提升管理效率：自动化管理，降低人力成本。</li><li>数据记录与分析可为园区或停车场的管理决策提供支持。</li></ul><h3>周界与显示</h3><ul><li>周界摄像机、防爆摄像机、热成像摄像机、带大华 VMS 的存储设备、3×8 46 寸视频墙。</li><li>高度集成融合，运用物联网、大数据等技术，实现人、车、物数据的在线融合与计算，为园区数字化管理提供数据来源。</li><li>定制方案：大华提供前端智能分析与后端智能分析方案，适用于不同规模和需求的场景，满足不同企业的通行管理需要。</li><li>推动园区数字化转型。通过数字化、智能化手段，帮助园区优化资源配置、提高使用效率，降低运营成本，提升企业竞争力。</li></ul></div></details>
+</article>
+<article class="card" id="qisda">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/qisda-1.webp" alt="Qisda HaNam 夜间出入口" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Qisda HaNam</h3>
+    
+    <p class="scale">3×4 视频墙</p>
+    <p>以 AI 升级园区安防与办公应用，配置车牌识别、道闸、人脸识别闸机与 3×4 视频墙。</p>
+    <ul class="tags"><li>ANPR 摄像机</li><li>道闸</li><li>存储设备</li><li>人脸识别闸机</li><li>3×4 视频墙</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/qisda-2.webp" alt="Qisda HaNam 闸机通道" width="640" height="420"><img src="assets/img/qisda-3.webp" alt="Qisda HaNam 存储与显示设备" width="640" height="420"></div><h3>方案价值</h3><ul><li>全面智能化升级：加载 AI 技术，实现园区安防与园区办公应用的智能化升级，从而提升企业安防水平与工作效率。</li><li>高度集成融合，运用物联网、大数据等技术，实现人、车、物数据的在线融合与计算，为园区数字化管理提供数据来源。</li><li>高效管理与监测，实现从被动安防到主动安防的转变，提升安防预警能力，节省核验时间，提高管理效率。</li></ul></div></details>
+</article></div>
+</section>
+<section id="display">
+  <div class="sec-head"><div><p>Display &amp; Control</p><h2>显示与控制</h2></div></div>
+  
+  <div class="grid">
+<article class="card" id="cao-ngan">
+  <div class="card-photo"><img src="assets/img/cao-ngan.webp" alt="Cao Ngạn 热电厂控制室视频墙" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Cao Ngạn 热电厂</h3>
+    <p class="origin">Nhà máy Nhiệt điện Cao Ngạn</p>
+    <p class="scale">10 块 · 1.7mm · LS550UDM-EF</p>
+    <p>安装 10 块 1.7mm 拼缝 LCD 视频墙，使管理人员能够随时指挥和调度工厂的全部生产作业。</p>
+    <ul class="tags"><li>LCD 视频墙</li><li>LS550UDM-EF</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="binh-thanh">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/binh-thanh-2.webp" alt="Bình Thạnh 坊人民委员会会议室 LED 屏" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Bình Thạnh 坊人民委员会</h3>
+    <p class="origin">UBND phường Bình Thạnh, TX. Long Mỹ, tỉnh Hậu Giang</p>
+    <p class="scale">LED 6㎡ · P2.5</p>
+    <p>为会议室安装 LED 屏，满足会议和演示需要，建成现代化会议室。</p>
+    <ul class="tags"><li>LED</li><li>P2.5</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/binh-thanh-1.webp" alt="Bình Thạnh 坊人民委员会会议现场" width="640" height="420"></div></div></details>
+</article>
+<article class="card" id="lao-cai">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/lao-cai-1.webp" alt="Lào Cai 省政治学校 LED 屏" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Lào Cai 省政治学校</h3>
+    <p class="origin">Trường Chính trị tỉnh Lào Cai</p>
+    <p class="scale">LED P3 · 7104×4032mm</p>
+    <p>与 Collab 合作供货并安装 P3 LED 屏。显示系统于 11 月 16 日投入运行，显示质量与性能达到预期。</p>
+    <ul class="tags"><li>LED P3</li><li>Collab</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/lao-cai-2.webp" alt="Lào Cai 省政治学校 LED 屏启用现场" width="640" height="420"></div></div></details>
+</article>
+<article class="card" id="sunshine">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/sunshine-1.webp" alt="Sunshine Center 楼体外立面灯光" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Sunshine Center</h3>
+    
+    <p class="scale">LED 35㎡ · 楼体 LED 灯光</p>
+    <p>35㎡ LED 屏，4K 画质，用于大会议室的会议和演示；另有楼体外立面 LED 灯光。</p>
+    <ul class="tags"><li>LED 35㎡</li><li>4K</li><li>楼体 LED 灯光</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/sunshine-2.webp" alt="Sunshine Center 大会议室 LED 屏" width="640" height="420"><img src="assets/img/sunshine-3.webp" alt="Sunshine Center 会议室屏幕" width="640" height="420"></div></div></details>
+</article>
+<article class="card" id="ciputra">
+  <div class="card-photo"><img src="assets/img/ciputra.webp" alt="Ciputra Hanoi 安保监控中心曲面视频墙" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Ciputra Hanoi</h3>
+    
+    <p class="scale">2×6 · 49 寸曲面 LCD · 3.5mm</p>
+    <p>安保监控中心的曲面 LCD 视频墙，协助安保人员监控区域内的动态，以保障人员安全。</p>
+    <ul class="tags"><li>曲面 LCD 视频墙</li><li>3.5mm 拼缝</li></ul>
+  </div>
+  
+</article>
+<article class="card" id="border">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/border-1.webp" alt="河内边防军事学院会议室视频墙" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>河内边防军事学院</h3>
+    <p class="origin">Hanoi Border Military Academy</p>
+    <p class="scale">3×3 · 49 寸 LCD · 3.5mm</p>
+    <p>学院在会议室定期举办研讨会、会议和在线培训。大华安装的视频墙在显示质量与性能上达到目标。</p>
+    <ul class="tags"><li>LCD 视频墙</li><li>3.5mm 拼缝</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/border-2.webp" alt="河内边防军事学院视频墙侧面" width="640" height="420"></div><p>就军事训练质量而言，河内边防军事学院是越南重点军事院校之一。为保持并提升教学质量，学院在会议室定期举办研讨会、会议和在线培训。大华提供并安装 49 寸 LCD 视频墙，显示质量与性能达到目标。</p></div></details>
+</article>
+<article class="card" id="ks-bank">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/ks-bank-1.webp" alt="KS Bank 室外显示" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>KS Bank</h3>
+    
+    <p class="scale">室外 LED · 室内显示屏</p>
+    <p>用于向公众展示和宣传银行的业务项目与专项营销，显示与投放效果满足银行的要求。</p>
+    <ul class="tags"><li>室外 LED</li><li>室内显示屏</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/ks-bank-2.webp" alt="KS Bank 室内显示屏" width="640" height="420"><img src="assets/img/ks-bank-3.webp" alt="KS Bank 室内屏幕墙" width="640" height="420"></div></div></details>
+</article>
+<article class="card" id="nha-trang">
+  <div class="card-photo"><img src="assets/img/nha-trang.webp" alt="Nha Trang 指挥中心视频墙" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Nha Trang 平安城市指挥中心</h3>
+    <p class="origin">Nha Trang Safe City Project Command Center</p>
+    <p class="scale">3×3 · 49 寸 LCD · 3.5mm</p>
+    <p>用于随时查看城市道路情况，并在出现违章车辆或事故时采取相应处置。</p>
+    <ul class="tags"><li>LCD 视频墙</li><li>3.5mm 拼缝</li></ul>
+  </div>
+  <details><summary>项目说明</summary><div class="more"><p>作为 Nha Trang 建设平安城市、随时掌握市内交通状况的一部分，指挥中心安装了大华 3×3 49 寸 LCD 视频墙（拼缝 3.5mm）。</p></div></details>
+</article>
+<article class="card" id="waterpoint-wall">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/waterpoint-wall-1.webp" alt="Waterpoint 中控室落地视频墙" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Waterpoint 中控室</h3>
+    <p class="origin">Long An 省</p>
+    <p class="scale">27 块 · 49 寸落地视频墙</p>
+    <p>公共区域以 PTZ 摄像机为主，ITC 摄像机测速并支持黑名单车牌报警，雷达监测船只；安防中心配置矩阵与 EVS 存储。</p>
+    <ul class="tags"><li>27×49 寸</li><li>矩阵</li><li>EVS</li><li>PTZ</li><li>ITC</li><li>人脸识别</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/waterpoint-wall-2.webp" alt="Waterpoint 控制室屏幕" width="640" height="420"></div><p>住宅区公共区域以 PTZ 摄像机为主，并以 ITC 摄像机监测车速、对黑名单车牌报警。雷达用于监测船只进入与水道相邻的区域。同时配置人脸识别摄像机，识别人脸并提示陌生人及黑名单人员进出。</p><p>安防中心配置落地式视频墙，共 27 块 49 寸显示屏，以及矩阵设备和 EVS 存储。</p></div></details>
+</article>
+<article class="card" id="vnpt">
+  <div class="card-photo"><img src="assets/img/vnpt.webp" alt="VNPT 现场屏幕" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>VNPT</h3>
+    
+    
+    <p>资料页仅标注名称与现场屏幕照片，没有产品清单或规模说明。</p>
+    
+  </div>
+  
+</article>
+<article class="card" id="daknong">
+  <div class="card-photo"><img src="assets/img/daknong.webp" alt="Daknong Province 2 IOC 现场" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Daknong Province</h3>
+    <p class="origin">2 IOC</p>
+    
+    <p>资料页仅标注 “2 IOC of Daknong Province” 与一张现场照片，没有产品清单。</p>
+    <ul class="tags"><li>2 IOC</li></ul>
+  </div>
+  
+</article></div>
+</section>
+<section id="traffic">
+  <div class="sec-head"><div><p>Intelligent Traffic</p><h2>智能交通</h2></div></div>
+  
+  
+<figure class="wide">
+  <img src="assets/img/traffic-scene.webp" alt="智能交通方案页上的路口、摄像机与监控画面" width="1600" height="798">
+  <figcaption>智能交通方案页中的现场画面。该页没有标明这些画面分别属于哪一个项目。</figcaption>
+</figure>
+<div class="grid">
+<article class="card" id="phuyen">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/phuyen-1.webp" alt="Phú Yên 路口交通摄像机" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Phú Yên 交通项目</h3>
+    <p class="origin">Phú Yên traffic project</p>
+    
+    <p>车牌识别、闯红灯检测与安防监控。9MP 专用交通摄像机，配合 4MP 安防摄像机。</p>
+    <ul class="tags"><li>9MP 交通摄像机</li><li>信号灯监测</li><li>白光 LED</li><li>4MP 安防摄像机</li><li>存储服务器</li><li>管理服务器</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/phuyen-2.webp" alt="Phú Yên 交通执法界面" width="640" height="420"></div><h3>方案功能</h3><ul><li>车牌识别</li><li>闯红灯检测</li><li>安防监控</li></ul></div></details>
+</article>
+<article class="card" id="bentre">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/bentre-1.webp" alt="Bến Tre 路口交通摄像机" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Bến Tre 交通项目</h3>
+    <p class="origin">Bến Tre traffic project</p>
+    
+    <p>车牌识别。3.0MP 专用交通摄像机，白光 LED 用于夜间抓拍车牌。</p>
+    <ul class="tags"><li>3.0MP 交通摄像机</li><li>白光 LED</li><li>IP 摄像机</li><li>管理服务器</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/bentre-2.webp" alt="Bến Tre 杆件安装现场" width="640" height="420"></div><h3>方案功能</h3><ul><li>车牌识别</li></ul></div></details>
+</article>
+<article class="card" id="langson">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/langson-1.webp" alt="Lạng Sơn 道路交通摄像机" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Lạng Sơn 交通项目</h3>
+    <p class="origin">Lạng Sơn traffic project</p>
+    
+    <p>车牌识别、闯红灯检测与超速检测。配置 9MP 交通摄像机、测速雷达与 PTZ 摄像机。</p>
+    <ul class="tags"><li>9MP 交通摄像机</li><li>信号灯监测</li><li>测速雷达</li><li>PTZ 摄像机</li><li>存储服务器</li><li>管理服务器</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/langson-2.webp" alt="Lạng Sơn 交通摄像机特写" width="640" height="420"></div><h3>方案功能</h3><ul><li>车牌识别</li><li>闯红灯检测</li><li>超速检测</li></ul></div></details>
+</article>
+<article class="card" id="tayninh">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/tayninh-1.webp" alt="Tay Ninh 道路卡口" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Tay Ninh 交通项目</h3>
+    <p class="origin">Tay Ninh traffic project</p>
+    
+    <p>车牌识别。9MP 专用交通摄像机，白光 LED 用于夜间抓拍车牌。另一页标注了同名项目的指挥室屏幕。</p>
+    <ul class="tags"><li>9MP 交通摄像机</li><li>白光 LED</li><li>IP 摄像机</li><li>存储服务器</li><li>管理服务器</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/tayninh-2.webp" alt="Tay Ninh 道路监控画面" width="640" height="420"><img src="assets/img/tayninh-3.webp" alt="Tay Ninh 交通项目指挥室屏幕" width="640" height="420"></div><h3>方案功能</h3><ul><li>车牌识别</li></ul></div></details>
+</article>
+<article class="card" id="quantanphu">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/quantanphu-1.webp" alt="Quan Tan Phu 街道卡口" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Quan Tan Phu 交通项目</h3>
+    <p class="origin">Quan Tan Phu traffic project</p>
+    
+    <p>车牌识别。9MP 专用交通摄像机，白光 LED 用于夜间抓拍车牌。</p>
+    <ul class="tags"><li>9MP 交通摄像机</li><li>白光 LED</li><li>IP 摄像机</li><li>存储服务器</li><li>管理服务器</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/quantanphu-2.webp" alt="Quan Tan Phu 监控画面" width="640" height="420"></div><h3>方案功能</h3><ul><li>车牌识别</li></ul></div></details>
+</article>
+<article class="card" id="daklak">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/daklak-1.webp" alt="Đắk Lắk 道路卡口" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Đắk Lắk 交通项目</h3>
+    <p class="origin">Đắk Lắk traffic project</p>
+    
+    <p>在全省安装 4MP 与 8MP 监控摄像机。专用交通摄像机系统连接雷达测速，并向公安部门告警，结合黑名单查询被盗车牌和违章。</p>
+    <ul class="tags"><li>9MP 交通摄像机</li><li>白光 LED</li><li>IP 摄像机</li><li>存储服务器</li><li>管理服务器</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/daklak-2.webp" alt="Đắk Lắk 监控与平台画面" width="640" height="420"></div><p>大华提供 4MP 与 8MP 监控摄像机，在全省安装。专用交通摄像机系统连接雷达，测量车速并向公安部门告警，以提升该区域的安全，并结合黑名单查询被盗车牌和违章。</p></div></details>
+</article>
+<article class="card" id="yaly">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/yaly-1.webp" alt="Yaly Gia Lai 水电站大门" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Yaly Gia Lai 水电站交通项目</h3>
+    <p class="origin">Yaly Gia Lai Hydroelectricity</p>
+    
+    <p>与合作伙伴安装专用交通摄像机和测速雷达，控制进出 YALY 水电站路段的车速。</p>
+    <ul class="tags"><li>9MP 交通摄像机</li><li>白光 LED</li><li>IP 摄像机</li><li>测速雷达</li><li>存储服务器</li><li>管理服务器</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/yaly-2.webp" alt="Yaly Gia Lai 道路测速摄像机" width="640" height="420"></div></div></details>
+</article>
+<article class="card" id="binhphuoc">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/binh-phuoc-1.webp" alt="Binh Phuoc 交通项目会议室屏幕" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Binh Phuoc 交通项目</h3>
+    <p class="origin">Binh Phuoc Traffic Project</p>
+    
+    <p>资料页仅标注项目名称与两张现场照片，没有产品清单或规模说明。</p>
+    
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/binh-phuoc-2.webp" alt="Binh Phuoc 交通项目会议室" width="640" height="420"></div></div></details>
+</article></div>
+</section>
+<section id="signal">
+  <div class="sec-head"><div><p>Smart Signal</p><h2>智能信号</h2></div></div>
+  
+  <div class="grid">
+<article class="card" id="signal-main">
+  <div class="card-photo"><span class="badge">2 张现场</span><img src="assets/img/signal-main-1.webp" alt="主城区路口信号灯与倒计时" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>主城区信号控制项目</h3>
+    <p class="origin">Main city signal control project</p>
+    
+    <p>基于大华自研自适应算法，按路口当前车流调整绿灯周期。资料未写明具体城市名称。</p>
+    <ul class="tags"><li>车流量摄像机</li><li>信号灯</li><li>倒计时灯</li><li>信号控制机</li><li>管理服务器</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/signal-main-2.webp" alt="主城区路口摄像机与信号灯" width="640" height="420"></div><h3>方案功能</h3><ul><li>自适应交通信号根据路口当前车流，基于大华自研自适应算法调整绿灯周期。</li><li>车流量摄像机全天候采集车流，计算每条车道和每个相位的参数，实现自适应交通控制。</li></ul></div></details>
+</article>
+<article class="card" id="signal-hue">
+  <div class="card-photo"><span class="badge">3 张现场</span><img src="assets/img/signal-hue-1.webp" alt="Hue 路口车流与信号灯" width="640" height="420"></div>
+  <div class="card-body">
+    <h3>Hue 信号控制项目</h3>
+    <p class="origin">Hue signal control project</p>
+    
+    <p>与主城区项目采用同一套自适应信号方案：按车流调整绿灯周期，并全天候采集车道与相位参数。</p>
+    <ul class="tags"><li>车流量摄像机</li><li>信号灯</li><li>倒计时灯</li><li>信号控制机</li><li>管理服务器</li></ul>
+  </div>
+  <details><summary>现场照片与说明</summary><div class="more"><div class="shots"><img src="assets/img/signal-hue-2.webp" alt="Hue 信号控制软件界面" width="640" height="420"><img src="assets/img/signal-hue-3.webp" alt="Hue 倒计时信号灯" width="640" height="420"></div><h3>方案功能</h3><ul><li>自适应交通信号根据路口当前车流，基于大华自研自适应算法调整绿灯周期。</li><li>车流量摄像机全天候采集车流，计算每条车道和每个相位的参数，实现自适应交通控制。</li></ul></div></details>
+</article></div>
+</section>
+<section id="network">
+  <div class="sec-head"><div><p>Showroom &amp; Service</p><h2>展厅与服务网络</h2></div></div>
+  <article class="panel">
+    <h3>河内与胡志明市展厅</h3>
+    <p class="origin">Vietnam Hanoi and HCM Showroom</p>
+    <p>大华在河内和胡志明市设有展厅。资料页把四张展厅照片放在同一标题下，没有按城市分别标注。</p>
+    <div class="gallery">
+      <img src="assets/img/showroom-1.webp" alt="大华展厅产品展台" width="929" height="452">
+      <img src="assets/img/showroom-2.webp" alt="展厅内的大华控制中心屏幕" width="929" height="440">
+      <img src="assets/img/showroom-3.webp" alt="大华展厅体验区" width="929" height="438">
+      <img src="assets/img/showroom-4.webp" alt="展厅内的交通产品演示区" width="944" height="440">
+    </div>
+  </article>
+  <article class="panel">
+    <h3>越南服务中心</h3>
+    <p class="origin">Vietnam Service Center</p>
+    <p>服务中心设于以下三地。两张维修现场照片没有按城市分别标注。</p>
+    <ul class="places">
+      <li>Hanoi 河内</li>
+      <li>Da Nang 岘港</li>
+      <li>HCMC 胡志明市</li>
+    </ul>
+    <div class="gallery">
+      <img src="assets/img/service-1.webp" alt="服务中心维修工位" width="894" height="470">
+      <img src="assets/img/service-2.webp" alt="服务中心维修车间" width="894" height="431">
+    </div>
+  </article>
+</section>
 
-</div>
-
-<footer>
-    © 2026 你的名字 | 联系方式：your@email.com
-</footer>
-
+</main>
+<footer>大华科技越南 · 成功案例</footer>
 </body>
 </html>
