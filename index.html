@@ -316,6 +316,25 @@ footer {
   .video-modal { padding: 16px; }
   .video-modal-close { top: 8px; right: 8px; }
 }
+@media (max-width: 768px) {
+  .top { position: static; }
+  section { scroll-margin-top: 12px; }
+  .top-inner { padding: 8px 12px 0; }
+  .brand-row { flex-wrap: nowrap; gap: 8px; }
+  .brand { flex: 1; min-width: 0; min-height: 0; gap: 6px; }
+  .brand strong { font-size: 13px; letter-spacing: .08em; }
+  .brand em {
+    font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .lang { gap: 3px; }
+  .lang button { padding: 4px 8px; min-height: 30px; font-size: 12px; }
+  .nav {
+    flex-wrap: nowrap; overflow-x: auto; gap: 2px; padding: 2px 0 8px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; white-space: nowrap; font-size: 13px; padding: 6px 10px; min-height: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-nodes { animation: none; }
