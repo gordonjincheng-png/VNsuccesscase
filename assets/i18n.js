@@ -334,7 +334,9 @@ const dict = {
 "Video: Dahua smart parking solution at Vinfast Technopark": "视频：Vinfast Technopark 大华智慧停车场方案",
 "Watch on YouTube": "在 YouTube 上观看",
 "More Dahua case videos": "更多大华案例视频",
-"Watch case video": "观看案例视频"
+"Watch case video": "观看案例视频",
+"Watch": "观看",
+"Close": "关闭"
 },
 "vi": {
 "Dahua Technology Vietnam Success Cases": "Dahua Technology Việt Nam — Dự án thành công",
@@ -677,7 +679,9 @@ const dict = {
 "Video: Dahua smart parking solution at Vinfast Technopark": "Video: Giải pháp bãi đỗ xe thông minh Dahua tại Vinfast Technopark",
 "Watch on YouTube": "Xem trên YouTube",
 "More Dahua case videos": "Thêm video case của Dahua",
-"Watch case video": "Xem video dự án"
+"Watch case video": "Xem video dự án",
+"Watch": "Xem",
+"Close": "Đóng"
 }
 };
 
