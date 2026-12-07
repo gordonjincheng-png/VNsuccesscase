@@ -842,7 +842,13 @@ footer {
 </section>
 <section id="signal">
   <div class="sec-head"><div><p>Smart Signal</p><h2>Smart signals</h2></div></div>
-  
+  <div class="case-video" id="video-signal">
+    <button type="button" class="case-video-strip" data-id="byENgRW6mag" data-start="27" data-watch="https://www.youtube.com/watch?v=byENgRW6mag&amp;t=27s" aria-label="Video: Da Lat intelligent traffic and signal control">
+      <span class="case-video-thumb"><img src="https://i.ytimg.com/vi/byENgRW6mag/maxresdefault.jpg" alt="" width="144" height="81"><span class="play" aria-hidden="true"></span></span>
+      <span class="case-video-cap">Video: Da Lat intelligent traffic and signal control</span>
+      <span class="case-video-watch">Watch</span>
+    </button>
+  </div>
   <div class="grid">
 <article class="card" id="signal-haiphong">
   <div class="card-photo"><span class="badge">6 photos</span><img src="assets/img/signal-haiphong-1.webp" alt="Mixed traffic and signals at a Hai Phong intersection" width="640" height="420"></div>
@@ -959,9 +965,9 @@ footer {
   var closeBtn = modal.querySelector(".video-modal-close");
   var lastFocus = null;
 
-  function openVideo(id, watch, title, titleKey, opener) {
+  function openVideo(id, watch, title, titleKey, opener, start) {
     var frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1" + (start ? "&start=" + start : "");
     frame.title = title || "Video";
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;
@@ -985,17 +991,23 @@ footer {
 
   document.querySelectorAll(".case-video-strip").forEach(function (btn) {
     var img = btn.querySelector("img");
-    img.addEventListener("error", function () {
+    function useFallback() {
       var fallback = "https://i.ytimg.com/vi/" + btn.getAttribute("data-id") + "/hqdefault.jpg";
       if (img.getAttribute("src") !== fallback) img.setAttribute("src", fallback);
+    }
+    img.addEventListener("error", useFallback);
+    img.addEventListener("load", function () {
+      if (img.naturalWidth > 0 && img.naturalWidth < 200) useFallback();
     });
+    if (img.complete && img.naturalWidth > 0 && img.naturalWidth < 200) useFallback();
     btn.addEventListener("click", function () {
       openVideo(
         btn.getAttribute("data-id"),
         btn.getAttribute("data-watch"),
         btn.getAttribute("aria-label"),
         btn.getAttribute("data-orig-aria-label"),
-        btn
+        btn,
+        btn.getAttribute("data-start")
       );
     });
   });
@@ -1011,7 +1023,8 @@ footer {
         a.getAttribute("href"),
         strip.getAttribute("aria-label"),
         strip.getAttribute("data-orig-aria-label"),
-        a
+        a,
+        strip.getAttribute("data-start")
       );
     });
   });
