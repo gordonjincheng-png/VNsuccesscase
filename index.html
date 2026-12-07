@@ -206,6 +206,11 @@ html[lang="vi"] details[open] summary:after { content: "Thu gọn"; }
 .places { margin: 8px 0 12px; padding-left: 1.1em; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .gallery img { height: 240px; border-radius: 12px; }
+.showroom-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.showroom-city { margin: 0 0 8px; color: var(--blue); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.showroom-col .svc { margin-bottom: 10px; }
+.showroom-photos { display: grid; gap: 10px; }
+.showroom-photos img { width: 100%; height: auto; border-radius: 12px; }
 .case-video { margin: 0 0 16px; }
 .case-video-strip {
   appearance: none; display: flex; align-items: center; gap: 12px;
@@ -295,6 +300,7 @@ footer {
   .sec-head { align-items: flex-start; flex-direction: column; gap: 2px; }
   .sec-head h2 { font-size: 24px; }
   .gallery img, .shots img { height: 210px; }
+  .showroom-cols { grid-template-columns: 1fr; }
   .wide img { max-height: none; aspect-ratio: 16 / 10; }
   main { padding-left: 14px; padding-right: 14px; }
   .top-inner { padding-left: 12px; padding-right: 12px; }
@@ -876,12 +882,30 @@ footer {
   <article class="panel">
     <h3>Hanoi and Ho Chi Minh City showrooms</h3>
     <p class="origin">Vietnam Hanoi and HCM Showroom</p>
-    <p>Dahua has showrooms in Hanoi and Ho Chi Minh City. The source page places four showroom photos under one title and does not label them by city.</p>
-    <div class="gallery">
-      <img src="assets/img/showroom-1.webp" alt="Product stands in a Dahua showroom" width="929" height="452">
-      <img src="assets/img/showroom-2.webp" alt="Dahua control-center screen in a showroom" width="929" height="440">
-      <img src="assets/img/showroom-3.webp" alt="Experience area in a Dahua showroom" width="929" height="438">
-      <img src="assets/img/showroom-4.webp" alt="Traffic-product demonstration area in a showroom" width="944" height="440">
+    <p>Dahua has showrooms in Hanoi and Ho Chi Minh City. The left two photos are the Hanoi showroom, and the right two are the Ho Chi Minh City showroom.</p>
+    <div class="showroom-cols">
+      <div class="showroom-col">
+        <p class="showroom-city">Hanoi showroom</p>
+        <article class="svc">
+          <h4>Hanoi Representative Office / Showroom</h4>
+          <p class="svc-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>15th Floor, Diamond Flower Building, 48 Le Van Luong Street, Nhan Chinh Ward, Thanh Xuan District, Hanoi</span></p>
+        </article>
+        <div class="showroom-photos">
+          <img src="assets/img/showroom-1.webp" alt="Product stands in the Hanoi showroom" width="1280" height="595">
+          <img src="assets/img/showroom-3.webp" alt="Experience area in the Hanoi showroom" width="1280" height="595">
+        </div>
+      </div>
+      <div class="showroom-col">
+        <p class="showroom-city">Ho Chi Minh City showroom</p>
+        <article class="svc">
+          <h4>HCM Representative Office / Showroom</h4>
+          <p class="svc-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>24th Floor, 285 Cach Mang Thang Tam Street, Ward 12, District 10, Ho Chi Minh City</span></p>
+        </article>
+        <div class="showroom-photos">
+          <img src="assets/img/showroom-2.webp" alt="Ho Chi Minh City showroom entrance with the Integrated Intelligence LED wall" width="1599" height="744">
+          <img src="assets/img/showroom-4.webp" alt="Ho Chi Minh City showroom corridor with cameras, video walls, and a traffic light" width="1599" height="744">
+        </div>
+      </div>
     </div>
   </article>
   <article class="panel">
