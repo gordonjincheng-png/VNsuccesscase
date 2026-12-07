@@ -328,7 +328,13 @@ const dict = {
 "provinces and cities": "省与城市",
 "named on this page": "页面中写明",
 "showrooms and service centers": "展厅与服务中心",
-"2 showrooms · 3 service centers": "2 个展厅 · 3 个服务中心"
+"2 showrooms · 3 service centers": "2 个展厅 · 3 个服务中心",
+"Video: Entrance and exit control for a factory in a Bac Ninh industrial park": "视频：北宁工业园工厂出入口管控方案",
+"Video: Smart residential solution at Mizuki Park, Ho Chi Minh City — case and integrator feedback": "视频：胡志明市 Mizuki Park 智慧社区方案，案例介绍与集成商反馈",
+"Video: Dahua smart parking solution at Vinfast Technopark": "视频：Vinfast Technopark 大华智慧停车场方案",
+"Watch on YouTube": "在 YouTube 上观看",
+"More Dahua case videos": "更多大华案例视频",
+"Watch case video": "观看案例视频"
 },
 "vi": {
 "Dahua Technology Vietnam Success Cases": "Dahua Technology Việt Nam — Dự án thành công",
@@ -665,7 +671,13 @@ const dict = {
 "provinces and cities": "tỉnh và thành phố",
 "named on this page": "được nêu trên trang",
 "showrooms and service centers": "showroom và trung tâm dịch vụ",
-"2 showrooms · 3 service centers": "2 showroom · 3 trung tâm dịch vụ"
+"2 showrooms · 3 service centers": "2 showroom · 3 trung tâm dịch vụ",
+"Video: Entrance and exit control for a factory in a Bac Ninh industrial park": "Video: Giải pháp kiểm soát ra vào cho nhà máy KCN tại Bắc Ninh",
+"Video: Smart residential solution at Mizuki Park, Ho Chi Minh City — case and integrator feedback": "Video: Giải pháp khu dân cư thông minh tại Mizuki Park, TP.HCM — dự án và phản hồi của nhà tích hợp",
+"Video: Dahua smart parking solution at Vinfast Technopark": "Video: Giải pháp bãi đỗ xe thông minh Dahua tại Vinfast Technopark",
+"Watch on YouTube": "Xem trên YouTube",
+"More Dahua case videos": "Thêm video case của Dahua",
+"Watch case video": "Xem video dự án"
 }
 };
 

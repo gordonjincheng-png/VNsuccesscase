@@ -206,6 +206,33 @@ html[lang="vi"] details[open] summary:after { content: "Thu gọn"; }
 .places { margin: 8px 0 12px; padding-left: 1.1em; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .gallery img { height: 240px; border-radius: 12px; }
+.case-video { margin: 0 0 18px; scroll-margin-top: 128px; }
+.case-video-stage {
+  position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+  background: #07101f; border: 1px solid rgba(58, 102, 251, .35);
+  box-shadow: 0 0 0 1px rgba(58, 102, 251, .08), 0 12px 28px rgba(3, 12, 43, .12);
+}
+.video-facade {
+  appearance: none; display: block; width: 100%; height: 100%; padding: 0; border: 0;
+  background: #07101f; cursor: pointer; position: relative;
+}
+.video-facade img, .case-video-stage iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+.video-facade .play {
+  position: absolute; left: 50%; top: 50%; width: 68px; height: 68px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: rgba(58, 102, 251, .94); box-shadow: 0 0 24px rgba(58, 102, 251, .7);
+}
+.video-facade .play::before {
+  content: ""; position: absolute; left: 27px; top: 22px;
+  border-style: solid; border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #fff;
+}
+.video-facade:hover .play, .video-facade:focus-visible .play { background: var(--blue); }
+.case-video-cap { margin: 10px 0 0; color: var(--ink); font-size: 14.5px; line-height: 1.5; }
+.case-video-links { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.case-video-links a, .case-jump { color: var(--blue-deep); font-weight: 600; text-decoration: none; }
+.case-video-links a:hover, .case-jump:hover { text-decoration: underline; }
+.case-jump-row { margin: 10px 0 4px; }
 .svc-fact { margin: 10px 0 0; font-weight: 600; color: var(--ink); }
 .svc-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 16px; }
 .svc {
@@ -252,6 +279,8 @@ footer {
   .top-inner { padding-left: 12px; padding-right: 12px; }
   .brand em { font-size: 13px; }
   .lang button { padding: 6px 8px; font-size: 12px; }
+  .video-facade .play { width: 56px; height: 56px; }
+  .video-facade .play::before { left: 22px; top: 17px; border-width: 11px 0 11px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -322,7 +351,16 @@ footer {
   
 <section id="building">
   <div class="sec-head"><div><p>Smart Building</p><h2>Smart building</h2></div></div>
-  
+  <div class="case-video" id="video-building">
+    <div class="case-video-stage">
+      <button type="button" class="video-facade" data-id="QBxw-zpOM9w" aria-label="Video: Smart residential solution at Mizuki Park, Ho Chi Minh City — case and integrator feedback">
+        <img src="https://i.ytimg.com/vi/QBxw-zpOM9w/maxresdefault.jpg" alt="" width="1280" height="720">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="case-video-cap">Video: Smart residential solution at Mizuki Park, Ho Chi Minh City — case and integrator feedback</p>
+    <p class="case-video-links"><a href="https://www.youtube.com/watch?v=QBxw-zpOM9w" rel="noopener noreferrer">Watch on YouTube</a><a href="https://www.youtube.com/playlist?list=PLbqM4TOkjsSkuaHMqeb6qKv_mluklYrcg" rel="noopener noreferrer">More Dahua case videos</a></p>
+  </div>
   <div class="grid">
 <article class="card" id="ss-garden">
   <div class="card-photo"><img src="assets/img/ss-garden.webp" alt="SS Garden residential exterior" width="640" height="420"></div>
@@ -420,6 +458,7 @@ footer {
     <p class="scale">2 blocks · 500 units</p>
     <p>Centralized management integration system covering video door phones, CCTV, display, fire-alarm integration with DSS and VDP, parking, storage, transmission, access control, and lift control.</p>
     <ul class="tags"><li>Visual door phone</li><li>CCTV</li><li>Display</li><li>Fire-alarm integration</li><li>Parking</li><li>Storage</li><li>Transmission</li><li>Access control</li><li>Lift control</li></ul>
+    <p class="case-jump-row"><a class="case-jump" href="https://www.youtube.com/watch?v=QBxw-zpOM9w" data-video="video-building">Watch case video</a></p>
   </div>
   
 </article>
@@ -448,7 +487,16 @@ footer {
 </section>
 <section id="parking">
   <div class="sec-head"><div><p>Smart Parking</p><h2>Smart parking</h2></div></div>
-  
+  <div class="case-video" id="video-parking">
+    <div class="case-video-stage">
+      <button type="button" class="video-facade" data-id="XeVxuWbXafM" aria-label="Video: Dahua smart parking solution at Vinfast Technopark">
+        <img src="https://i.ytimg.com/vi/XeVxuWbXafM/maxresdefault.jpg" alt="" width="1280" height="720">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="case-video-cap">Video: Dahua smart parking solution at Vinfast Technopark</p>
+    <p class="case-video-links"><a href="https://www.youtube.com/watch?v=XeVxuWbXafM" rel="noopener noreferrer">Watch on YouTube</a><a href="https://www.youtube.com/playlist?list=PLbqM4TOkjsSkuaHMqeb6qKv_mluklYrcg" rel="noopener noreferrer">More Dahua case videos</a></p>
+  </div>
   <div class="grid">
 <article class="card" id="vinfast-park">
   <div class="card-photo"><span class="badge">3 photos</span><img src="assets/img/vinfast-park-cover.webp" alt="Vinfast Technopark exterior rendering" width="640" height="420"></div>
@@ -458,6 +506,7 @@ footer {
     
     <p>AI cameras and license-plate recognition provide card-free automatic access and security monitoring, and meet the need to verify both people and vehicles.</p>
     <ul class="tags"><li>ANPR camera</li><li>Vehicle barrier</li><li>Storage device</li><li>parking-space cameras</li><li>Car finder</li></ul>
+    <p class="case-jump-row"><a class="case-jump" href="https://www.youtube.com/watch?v=XeVxuWbXafM" data-video="video-parking">Watch case video</a></p>
   </div>
   <details><summary>Photos and notes</summary><div class="more"><div class="shots"><img src="assets/img/vinfast-park-1.webp" alt="Vinfast Technopark underground garage and vehicles" width="640" height="420"><img src="assets/img/vinfast-park-2.webp" alt="Vinfast Technopark parking terminal" width="640" height="420"></div><h3>Solution points</h3><ul><li>AI cameras and license-plate recognition provide card-free automatic access and security monitoring, and meet the customer's need to verify both people and vehicles.</li><li>The system shows how many spaces are free, and an LED guidance system navigates vehicles while they drive.</li><li>Navigation uses the parking-space detection cameras, an indoor map, and a mobile car-finder app.</li><li>The app finds the specific space and route, and payment can be completed at the exit.</li></ul></div></details>
 </article>
@@ -486,7 +535,16 @@ footer {
 </section>
 <section id="industrial">
   <div class="sec-head"><div><p>Industrial Park</p><h2>Industrial parks</h2></div></div>
-  
+  <div class="case-video" id="video-industrial">
+    <div class="case-video-stage">
+      <button type="button" class="video-facade" data-id="m6tJJdW7FDU" aria-label="Video: Entrance and exit control for a factory in a Bac Ninh industrial park">
+        <img src="https://i.ytimg.com/vi/m6tJJdW7FDU/maxresdefault.jpg" alt="" width="1280" height="720">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="case-video-cap">Video: Entrance and exit control for a factory in a Bac Ninh industrial park</p>
+    <p class="case-video-links"><a href="https://www.youtube.com/watch?v=m6tJJdW7FDU" rel="noopener noreferrer">Watch on YouTube</a><a href="https://www.youtube.com/playlist?list=PLbqM4TOkjsSkuaHMqeb6qKv_mluklYrcg" rel="noopener noreferrer">More Dahua case videos</a></p>
+  </div>
   <div class="grid">
 <article class="card" id="goertek">
   <div class="card-photo"><span class="badge">2 photos</span><img src="assets/img/goertek-1.webp" alt="Goertek Technopark motorcycle lane" width="640" height="420"></div>
@@ -843,5 +901,38 @@ footer {
 </main>
 <footer>Dahua Technology Vietnam · Success cases</footer>
 <script src="assets/i18n.js"></script>
+<script>
+(function () {
+  function play(panel) {
+    var stage = panel.querySelector(".case-video-stage");
+    if (!stage || stage.querySelector("iframe")) return;
+    var btn = stage.querySelector(".video-facade");
+    var frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + btn.getAttribute("data-id") + "?autoplay=1";
+    frame.title = btn.getAttribute("aria-label") || "Video";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    stage.replaceChildren(frame);
+  }
+  document.querySelectorAll(".video-facade").forEach(function (btn) {
+    var img = btn.querySelector("img");
+    img.addEventListener("error", function () {
+      var fallback = "https://i.ytimg.com/vi/" + btn.getAttribute("data-id") + "/hqdefault.jpg";
+      if (img.getAttribute("src") !== fallback) img.setAttribute("src", fallback);
+    });
+    btn.addEventListener("click", function () { play(btn.closest(".case-video")); });
+  });
+  document.querySelectorAll("a.case-jump").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var panel = document.getElementById(a.getAttribute("data-video"));
+      if (!panel) return;
+      e.preventDefault();
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      play(panel);
+    });
+  });
+})();
+</script>
 </body>
 </html>
