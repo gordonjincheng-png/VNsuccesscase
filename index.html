@@ -233,6 +233,22 @@ html[lang="vi"] details[open] summary:after { content: "Thu gọn"; }
 .case-video-links a, .case-jump { color: var(--blue-deep); font-weight: 600; text-decoration: none; }
 .case-video-links a:hover, .case-jump:hover { text-decoration: underline; }
 .case-jump-row { margin: 10px 0 4px; }
+.svc-fact { margin: 10px 0 0; font-weight: 600; color: var(--ink); }
+.svc-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 16px; }
+.svc {
+  background: var(--chip); border: 1px solid rgba(58, 102, 251, .18); border-radius: 12px; padding: 14px;
+}
+.svc h4 { margin: 0 0 10px; font-size: 16px; line-height: 1.3; }
+.svc-line { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 8px; font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.svc-line:last-child { margin-bottom: 0; }
+.svc-line svg { flex: none; margin-top: 2px; color: var(--blue); }
+.svc-line a { color: var(--blue-deep); font-weight: 600; text-decoration: none; }
+.svc-line a:hover { text-decoration: underline; }
+.svc-media { display: grid; grid-template-columns: minmax(220px, 0.85fr) 1.15fr; gap: 10px; align-items: start; }
+.svc-media .svc-map { margin: 0; }
+.svc-media .svc-map img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.svc-media .gallery { grid-template-columns: 1fr; }
+.svc-media .gallery img { height: 210px; }
 footer {
   border-top: 1px solid rgba(58, 102, 251, .35);
   background: var(--navy); color: #b7c6ea; text-align: center;
@@ -243,6 +259,7 @@ footer {
   .grid { grid-template-columns: 1fr 1fr; }
   .hero .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
   .hero .stats .kpi { min-height: 158px; }
+  .svc-list, .svc-media { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   .grid, .gallery, .shots { grid-template-columns: 1fr; }
@@ -852,15 +869,31 @@ footer {
   <article class="panel">
     <h3>Vietnam service centers</h3>
     <p class="origin">Vietnam Service Center</p>
+    <p class="svc-fact">3 official warranty centers and 32 authorized service centers</p>
     <p>Service centers are in the three places below. The two repair photos are not labeled by city.</p>
-    <ul class="places">
-      <li>Hanoi</li>
-      <li>Da Nang</li>
-      <li>HCMC, Ho Chi Minh City</li>
-    </ul>
-    <div class="gallery">
-      <img src="assets/img/service-1.webp" alt="Service-center repair bench" width="894" height="470">
-      <img src="assets/img/service-2.webp" alt="Service-center repair floor" width="894" height="431">
+    <div class="svc-list">
+      <article class="svc">
+        <h4>Hà Nội</h4>
+        <p class="svc-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>Tầng 1, CT3 Vimeco, mặt đường Tú Mỡ, phường Trung Hòa, quận Cầu Giấy, Hà Nội</span></p>
+        <p class="svc-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><a href="tel:+84869023311">0869 023 311</a></p>
+      </article>
+      <article class="svc">
+        <h4>Đà Nẵng</h4>
+        <p class="svc-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>Tầng 6, Số 66A Lê Đình Lý, phường Vĩnh Trung, quận Thanh Khê, Đà Nẵng</span></p>
+        <p class="svc-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><a href="tel:+84862620720">0862 620 720</a></p>
+      </article>
+      <article class="svc">
+        <h4>TP. Hồ Chí Minh</h4>
+        <p class="svc-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>Tầng 4, Tòa nhà Ework, 103A-105-107 Nguyễn Thông, phường 9, quận 3, TP. HCM</span></p>
+        <p class="svc-line"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg><a href="tel:+84327833199">0327 833 199</a></p>
+      </article>
+    </div>
+    <div class="svc-media">
+      <figure class="svc-map"><img src="assets/img/service-map.webp" alt="Map of Dahua Vietnam official warranty centers" width="872" height="910"></figure>
+      <div class="gallery">
+        <img src="assets/img/service-1.webp" alt="Service-center repair bench" width="894" height="470">
+        <img src="assets/img/service-2.webp" alt="Service-center repair floor" width="894" height="431">
+      </div>
     </div>
   </article>
 </section>
