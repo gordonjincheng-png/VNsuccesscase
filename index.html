@@ -206,33 +206,54 @@ html[lang="vi"] details[open] summary:after { content: "Thu gọn"; }
 .places { margin: 8px 0 12px; padding-left: 1.1em; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .gallery img { height: 240px; border-radius: 12px; }
-.case-video { margin: 0 0 18px; scroll-margin-top: 128px; }
-.case-video-stage {
-  position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
-  background: #07101f; border: 1px solid rgba(58, 102, 251, .35);
-  box-shadow: 0 0 0 1px rgba(58, 102, 251, .08), 0 12px 28px rgba(3, 12, 43, .12);
+.case-video { margin: 0 0 16px; }
+.case-video-strip {
+  appearance: none; display: flex; align-items: center; gap: 12px;
+  width: 100%; height: 89px; margin: 0; padding: 4px 14px 4px 4px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
-.video-facade {
-  appearance: none; display: block; width: 100%; height: 100%; padding: 0; border: 0;
-  background: #07101f; cursor: pointer; position: relative;
+.case-video-strip:hover { border-color: rgba(58, 102, 251, .4); }
+.case-video-thumb {
+  position: relative; flex: none; width: 144px; height: 81px;
+  border-radius: 8px; overflow: hidden; background: #e7edf6;
 }
-.video-facade img, .case-video-stage iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
-.video-facade .play {
-  position: absolute; left: 50%; top: 50%; width: 68px; height: 68px;
-  transform: translate(-50%, -50%); border-radius: 50%;
-  background: rgba(58, 102, 251, .94); box-shadow: 0 0 24px rgba(58, 102, 251, .7);
+.case-video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.case-video-thumb .play {
+  position: absolute; left: 50%; top: 50%; width: 26px; height: 26px;
+  transform: translate(-50%, -50%); border-radius: 50%; background: rgba(58, 102, 251, .92);
 }
-.video-facade .play::before {
-  content: ""; position: absolute; left: 27px; top: 22px;
-  border-style: solid; border-width: 12px 0 12px 20px;
+.case-video-thumb .play::before {
+  content: ""; position: absolute; left: 10px; top: 7px;
+  border-style: solid; border-width: 6px 0 6px 9px;
   border-color: transparent transparent transparent #fff;
 }
-.video-facade:hover .play, .video-facade:focus-visible .play { background: var(--blue); }
-.case-video-cap { margin: 10px 0 0; color: var(--ink); font-size: 14.5px; line-height: 1.5; }
-.case-video-links { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
-.case-video-links a, .case-jump { color: var(--blue-deep); font-weight: 600; text-decoration: none; }
-.case-video-links a:hover, .case-jump:hover { text-decoration: underline; }
+.case-video-cap {
+  flex: 1; min-width: 0; margin: 0; color: var(--ink); font-size: 14px; line-height: 1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.case-video-watch { flex: none; color: var(--blue-deep); font-size: 13px; font-weight: 600; }
+.case-jump { color: var(--blue-deep); font-weight: 600; text-decoration: none; }
+.case-jump:hover { text-decoration: underline; }
 .case-jump-row { margin: 10px 0 4px; }
+.video-modal[hidden] { display: none; }
+.video-modal {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px 16px;
+}
+.video-modal-backdrop { position: absolute; inset: 0; background: rgba(3, 12, 43, .78); }
+.video-modal-dialog { position: relative; z-index: 1; width: min(960px, 100%); }
+.video-modal-stage { aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
+.video-modal-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-modal-close {
+  position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(3, 12, 43, .82); color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .4);
+  font-size: 22px; line-height: 1; cursor: pointer;
+}
+.video-modal-close:hover { background: rgba(255, 255, 255, .28); }
+.video-modal-links { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.video-modal-links a { color: #d7e2ff; font-weight: 600; text-decoration: none; }
+.video-modal-links a:hover { text-decoration: underline; }
 .svc-fact { margin: 10px 0 0; font-weight: 600; color: var(--ink); }
 .svc-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 16px; }
 .svc {
@@ -279,8 +300,14 @@ footer {
   .top-inner { padding-left: 12px; padding-right: 12px; }
   .brand em { font-size: 13px; }
   .lang button { padding: 6px 8px; font-size: 12px; }
-  .video-facade .play { width: 56px; height: 56px; }
-  .video-facade .play::before { left: 22px; top: 17px; border-width: 11px 0 11px 18px; }
+  .case-video-strip { height: 72px; gap: 10px; padding: 6px 10px 6px 6px; }
+  .case-video-thumb { width: 96px; height: 54px; }
+  .case-video-thumb .play { width: 22px; height: 22px; }
+  .case-video-thumb .play::before { left: 8px; top: 6px; border-width: 5px 0 5px 8px; }
+  .case-video-cap { font-size: 13px; }
+  .case-video-watch { font-size: 12px; }
+  .video-modal { padding: 16px; }
+  .video-modal-close { top: 8px; right: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -352,14 +379,11 @@ footer {
 <section id="building">
   <div class="sec-head"><div><p>Smart Building</p><h2>Smart building</h2></div></div>
   <div class="case-video" id="video-building">
-    <div class="case-video-stage">
-      <button type="button" class="video-facade" data-id="QBxw-zpOM9w" aria-label="Video: Smart residential solution at Mizuki Park, Ho Chi Minh City — case and integrator feedback">
-        <img src="https://i.ytimg.com/vi/QBxw-zpOM9w/maxresdefault.jpg" alt="" width="1280" height="720">
-        <span class="play" aria-hidden="true"></span>
-      </button>
-    </div>
-    <p class="case-video-cap">Video: Smart residential solution at Mizuki Park, Ho Chi Minh City — case and integrator feedback</p>
-    <p class="case-video-links"><a href="https://www.youtube.com/watch?v=QBxw-zpOM9w" rel="noopener noreferrer">Watch on YouTube</a><a href="https://www.youtube.com/playlist?list=PLbqM4TOkjsSkuaHMqeb6qKv_mluklYrcg" rel="noopener noreferrer">More Dahua case videos</a></p>
+    <button type="button" class="case-video-strip" data-id="QBxw-zpOM9w" data-watch="https://www.youtube.com/watch?v=QBxw-zpOM9w" aria-label="Video: Smart residential solution at Mizuki Park, Ho Chi Minh City — case and integrator feedback">
+      <span class="case-video-thumb"><img src="https://i.ytimg.com/vi/QBxw-zpOM9w/maxresdefault.jpg" alt="" width="144" height="81"><span class="play" aria-hidden="true"></span></span>
+      <span class="case-video-cap">Video: Smart residential solution at Mizuki Park, Ho Chi Minh City — case and integrator feedback</span>
+      <span class="case-video-watch">Watch</span>
+    </button>
   </div>
   <div class="grid">
 <article class="card" id="ss-garden">
@@ -488,14 +512,11 @@ footer {
 <section id="parking">
   <div class="sec-head"><div><p>Smart Parking</p><h2>Smart parking</h2></div></div>
   <div class="case-video" id="video-parking">
-    <div class="case-video-stage">
-      <button type="button" class="video-facade" data-id="XeVxuWbXafM" aria-label="Video: Dahua smart parking solution at Vinfast Technopark">
-        <img src="https://i.ytimg.com/vi/XeVxuWbXafM/maxresdefault.jpg" alt="" width="1280" height="720">
-        <span class="play" aria-hidden="true"></span>
-      </button>
-    </div>
-    <p class="case-video-cap">Video: Dahua smart parking solution at Vinfast Technopark</p>
-    <p class="case-video-links"><a href="https://www.youtube.com/watch?v=XeVxuWbXafM" rel="noopener noreferrer">Watch on YouTube</a><a href="https://www.youtube.com/playlist?list=PLbqM4TOkjsSkuaHMqeb6qKv_mluklYrcg" rel="noopener noreferrer">More Dahua case videos</a></p>
+    <button type="button" class="case-video-strip" data-id="XeVxuWbXafM" data-watch="https://www.youtube.com/watch?v=XeVxuWbXafM" aria-label="Video: Dahua smart parking solution at Vinfast Technopark">
+      <span class="case-video-thumb"><img src="https://i.ytimg.com/vi/XeVxuWbXafM/maxresdefault.jpg" alt="" width="144" height="81"><span class="play" aria-hidden="true"></span></span>
+      <span class="case-video-cap">Video: Dahua smart parking solution at Vinfast Technopark</span>
+      <span class="case-video-watch">Watch</span>
+    </button>
   </div>
   <div class="grid">
 <article class="card" id="vinfast-park">
@@ -536,14 +557,11 @@ footer {
 <section id="industrial">
   <div class="sec-head"><div><p>Industrial Park</p><h2>Industrial parks</h2></div></div>
   <div class="case-video" id="video-industrial">
-    <div class="case-video-stage">
-      <button type="button" class="video-facade" data-id="m6tJJdW7FDU" aria-label="Video: Entrance and exit control for a factory in a Bac Ninh industrial park">
-        <img src="https://i.ytimg.com/vi/m6tJJdW7FDU/maxresdefault.jpg" alt="" width="1280" height="720">
-        <span class="play" aria-hidden="true"></span>
-      </button>
-    </div>
-    <p class="case-video-cap">Video: Entrance and exit control for a factory in a Bac Ninh industrial park</p>
-    <p class="case-video-links"><a href="https://www.youtube.com/watch?v=m6tJJdW7FDU" rel="noopener noreferrer">Watch on YouTube</a><a href="https://www.youtube.com/playlist?list=PLbqM4TOkjsSkuaHMqeb6qKv_mluklYrcg" rel="noopener noreferrer">More Dahua case videos</a></p>
+    <button type="button" class="case-video-strip" data-id="m6tJJdW7FDU" data-watch="https://www.youtube.com/watch?v=m6tJJdW7FDU" aria-label="Video: Entrance and exit control for a factory in a Bac Ninh industrial park">
+      <span class="case-video-thumb"><img src="https://i.ytimg.com/vi/m6tJJdW7FDU/maxresdefault.jpg" alt="" width="144" height="81"><span class="play" aria-hidden="true"></span></span>
+      <span class="case-video-cap">Video: Entrance and exit control for a factory in a Bac Ninh industrial park</span>
+      <span class="case-video-watch">Watch</span>
+    </button>
   </div>
   <div class="grid">
 <article class="card" id="goertek">
@@ -900,37 +918,85 @@ footer {
 
 </main>
 <footer>Dahua Technology Vietnam · Success cases</footer>
+<div class="video-modal" hidden>
+  <div class="video-modal-backdrop"></div>
+  <div class="video-modal-dialog" role="dialog" aria-modal="true">
+    <button type="button" class="video-modal-close" aria-label="Close"><span aria-hidden="true">×</span></button>
+    <div class="video-modal-stage"></div>
+    <p class="video-modal-links"><a class="video-modal-yt" href="https://www.youtube.com/playlist?list=PLbqM4TOkjsSkuaHMqeb6qKv_mluklYrcg" rel="noopener noreferrer">Watch on YouTube</a><a href="https://www.youtube.com/playlist?list=PLbqM4TOkjsSkuaHMqeb6qKv_mluklYrcg" rel="noopener noreferrer">More Dahua case videos</a></p>
+  </div>
+</div>
 <script src="assets/i18n.js"></script>
 <script>
 (function () {
-  function play(panel) {
-    var stage = panel.querySelector(".case-video-stage");
-    if (!stage || stage.querySelector("iframe")) return;
-    var btn = stage.querySelector(".video-facade");
+  var modal = document.querySelector(".video-modal");
+  var dialog = modal.querySelector(".video-modal-dialog");
+  var stage = modal.querySelector(".video-modal-stage");
+  var yt = modal.querySelector(".video-modal-yt");
+  var closeBtn = modal.querySelector(".video-modal-close");
+  var lastFocus = null;
+
+  function openVideo(id, watch, title, titleKey, opener) {
     var frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + btn.getAttribute("data-id") + "?autoplay=1";
-    frame.title = btn.getAttribute("aria-label") || "Video";
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    frame.title = title || "Video";
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;
     stage.replaceChildren(frame);
+    yt.href = watch;
+    dialog.setAttribute("aria-label", title || "Video");
+    if (titleKey) dialog.setAttribute("data-orig-aria-label", titleKey);
+    lastFocus = opener || document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
   }
-  document.querySelectorAll(".video-facade").forEach(function (btn) {
+
+  function closeVideo() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    stage.replaceChildren();
+    document.body.style.overflow = "";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  document.querySelectorAll(".case-video-strip").forEach(function (btn) {
     var img = btn.querySelector("img");
     img.addEventListener("error", function () {
       var fallback = "https://i.ytimg.com/vi/" + btn.getAttribute("data-id") + "/hqdefault.jpg";
       if (img.getAttribute("src") !== fallback) img.setAttribute("src", fallback);
     });
-    btn.addEventListener("click", function () { play(btn.closest(".case-video")); });
+    btn.addEventListener("click", function () {
+      openVideo(
+        btn.getAttribute("data-id"),
+        btn.getAttribute("data-watch"),
+        btn.getAttribute("aria-label"),
+        btn.getAttribute("data-orig-aria-label"),
+        btn
+      );
+    });
   });
+
   document.querySelectorAll("a.case-jump").forEach(function (a) {
     a.addEventListener("click", function (e) {
       var panel = document.getElementById(a.getAttribute("data-video"));
-      if (!panel) return;
+      var strip = panel && panel.querySelector(".case-video-strip");
+      if (!strip) return;
       e.preventDefault();
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      play(panel);
+      openVideo(
+        strip.getAttribute("data-id"),
+        a.getAttribute("href"),
+        strip.getAttribute("aria-label"),
+        strip.getAttribute("data-orig-aria-label"),
+        a
+      );
     });
+  });
+
+  closeBtn.addEventListener("click", closeVideo);
+  modal.querySelector(".video-modal-backdrop").addEventListener("click", closeVideo);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeVideo();
   });
 })();
 </script>
