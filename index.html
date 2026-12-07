@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Dahua Technology Vietnam Success Cases</title>
 <meta name="description" content="Projects delivered by Dahua Technology Vietnam in smart building, smart parking, industrial parks, display and control, intelligent traffic, and smart signals, plus showrooms in Hanoi and Ho Chi Minh City and service centers in Hanoi, Da Nang, and Ho Chi Minh City.">
 <style>
@@ -71,37 +74,67 @@ a { color: inherit; }
 .nav a:hover, .nav a:focus-visible { color: #fff; background: rgba(58, 102, 251, .28); }
 .hero {
   position: relative; overflow: hidden; color: #fff;
+  font-family: "Be Vietnam Pro", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   background:
     radial-gradient(820px 380px at 88% -10%, rgba(58, 102, 251, .42), transparent 60%),
     radial-gradient(560px 320px at 0% 110%, rgba(230, 0, 18, .22), transparent 58%),
     linear-gradient(165deg, #07101f 0%, #0c1a3a 46%, #05070d 100%);
 }
+html[lang="zh-Hans"] .hero {
+  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Be Vietnam Pro", sans-serif;
+}
 .hero-fx { position: absolute; inset: 0; pointer-events: none; }
 .hero-fx svg { width: 100%; height: 100%; display: block; }
 .hero-nodes { transform-origin: center; animation: nodepulse 7s ease-in-out infinite; }
 @keyframes nodepulse { 50% { opacity: .45; } }
-.hero-inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 56px 20px 40px; }
-.kicker {
-  margin: 0 0 12px; color: #c9d6ff; font-size: 12px; letter-spacing: .18em;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+.hero-inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 64px 20px 48px; }
+.hero .kicker {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 16px; color: #d5e2ff; font-size: 12px; font-weight: 500;
+  letter-spacing: .2em; line-height: 1.4; text-transform: uppercase;
+  font-family: inherit;
 }
-h1 { margin: 0; font-size: clamp(36px, 6vw, 60px); line-height: 1.15; font-weight: 700; }
-.lede { max-width: 40em; color: #d5def2; margin: 14px 0 0; }
-.stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 28px;
+.hero .kicker::before {
+  content: ""; width: 22px; height: 2px; flex: none; border-radius: 2px;
+  background: #3a66fb; box-shadow: 0 0 10px rgba(58, 102, 251, .85);
 }
-.stats .kpi {
-  border-radius: 14px; padding: 14px 14px 12px;
+.hero h1 {
+  margin: 0; font-size: clamp(36px, 5.2vw, 56px); line-height: 1.18; font-weight: 700;
+  letter-spacing: -0.028em; color: #fff;
+}
+html[lang="zh-Hans"] .hero h1 { letter-spacing: 0.01em; line-height: 1.25; }
+.hero .lede {
+  max-width: 60ch; margin: 20px 0 0;
+  color: rgba(213, 222, 242, .78); font-size: 17px; font-weight: 400; line-height: 1.7;
+}
+.hero .stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px;
+  align-items: stretch;
+}
+.hero .stats .kpi {
+  display: flex; flex-direction: column; height: 100%;
+  border-radius: 14px; padding: 18px 16px 16px;
   background: linear-gradient(180deg, rgba(58, 102, 251, .2), rgba(255, 255, 255, .04));
   border: 1px solid rgba(122, 154, 255, .55);
   box-shadow: 0 0 22px rgba(58, 102, 251, .28), inset 0 0 18px rgba(58, 102, 251, .12);
 }
-.stats strong {
-  display: block; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; font-variant-numeric: tabular-nums;
+.hero .stats strong {
+  display: flex; align-items: baseline; gap: 0.08em;
+  font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1;
   color: #fff; text-shadow: 0 0 16px rgba(58, 102, 251, .9);
 }
-.stats b { display: block; margin-top: 4px; font-weight: 600; font-size: 14px; color: #e7eeff; }
-.stats em { display: block; margin-top: 2px; font-style: normal; color: #b7c6ea; font-size: 12.5px; line-height: 1.35; }
+.hero .kpi-sep {
+  font-size: 0.48em; font-weight: 500; letter-spacing: 0; line-height: 1;
+  color: rgba(201, 214, 255, .72); padding: 0 0.16em;
+}
+.hero .stats b {
+  display: block; margin-top: 12px; font-weight: 600; font-size: 14.5px; line-height: 1.35; color: #e7eeff;
+}
+.hero .stats em {
+  display: block; margin-top: auto; padding-top: 6px; font-style: normal; font-weight: 400;
+  color: rgba(183, 198, 234, .82); font-size: 12.5px; line-height: 1.45;
+}
 main { max-width: var(--max); margin: 0 auto; padding: 8px 20px 64px; }
 section { scroll-margin-top: 128px; padding-top: 28px; }
 .sec-head {
@@ -181,11 +214,19 @@ footer {
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 @media (max-width: 980px) {
   .grid { grid-template-columns: 1fr 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  .hero .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero .stats .kpi { min-height: 158px; }
 }
 @media (max-width: 680px) {
   .grid, .gallery, .shots { grid-template-columns: 1fr; }
-  .hero-inner { padding-top: 32px; }
+  .hero-inner { padding: 36px 16px 32px; }
+  .hero .kicker { letter-spacing: .14em; font-size: 11px; margin-bottom: 12px; }
+  .hero h1 { letter-spacing: -0.02em; }
+  html[lang="zh-Hans"] .hero h1 { letter-spacing: 0.02em; }
+  .hero .lede { font-size: 16px; margin-top: 16px; }
+  .hero .stats { margin-top: 28px; gap: 10px; }
+  .hero .stats .kpi { padding: 16px 14px 14px; }
+  .hero .stats strong { font-size: 28px; }
   .sec-head { align-items: flex-start; flex-direction: column; gap: 2px; }
   .sec-head h2 { font-size: 24px; }
   .gallery img, .shots img { height: 210px; }
@@ -256,7 +297,7 @@ footer {
       <div class="kpi"><strong>40</strong><b>project cards</b><em>in this collection</em></div>
       <div class="kpi"><strong>6</strong><b>solution areas</b><em>building to signals</em></div>
       <div class="kpi"><strong>20</strong><b>provinces and cities</b><em>named on this page</em></div>
-      <div class="kpi"><strong>2 + 3</strong><b>showrooms and service centers</b><em>2 showrooms · 3 service centers</em></div>
+      <div class="kpi"><strong class="kpi-pair" aria-label="2 + 3"><span>2</span><span class="kpi-sep" aria-hidden="true">·</span><span>3</span></strong><b>showrooms and service centers</b><em>2 showrooms · 3 service centers</em></div>
     </div>
   </div>
 </section>
